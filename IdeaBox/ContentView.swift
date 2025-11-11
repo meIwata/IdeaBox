@@ -7,28 +7,27 @@
 
 import SwiftUI
 
+
 struct ContentView: View {
-    @State private var ideas = Idea.mockIdeas
     @State private var showingAddIdea = false
 
     var body: some View {
         TabView {
             Tab("All", systemImage: "list.bullet") {
-                AllIdeasView(ideas: $ideas, showingAddIdea: $showingAddIdea)
+                AllIdeasView( showingAddIdea: $showingAddIdea)
             }
 
             Tab("Completed", systemImage: "checkmark.circle.fill") {
-                CompletedIdeasView(ideas: $ideas)
+                CompletedIdeasView()
             }
 
             Tab("Search", systemImage: "magnifyingglass", role: .search) {
-                SearchView(ideas: $ideas)
+                SearchView()
             }
         }
         .sheet(isPresented: $showingAddIdea) {
-            AddIdeaSheet { newIdea in
-                ideas.insert(newIdea, at: 0)
-            }
+            AddIdeaSheet ()
+            
         }
     }
 }
