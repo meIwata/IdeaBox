@@ -19,9 +19,9 @@ class Idea {
     init( // 使用control + M 可以排版
         id: UUID = UUID(),
         title: String,
-        detail: String,
+        detail: String = "",
         isCompleted: Bool = false,
-        sortOrder: Int
+        sortOrder: Int = 0
     ) {
         self.id = id
         self.title = title
