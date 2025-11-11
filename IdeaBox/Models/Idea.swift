@@ -12,7 +12,7 @@ import SwiftData
 class Idea {
     var id: UUID
     var title: String
-    var detail: String
+    var detail: String?
     var isCompleted: Bool
     var sortOrder: Int
 
