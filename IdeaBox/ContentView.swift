@@ -29,7 +29,7 @@ struct ContentView: View {
         }
         .sheet(item: $destination.addNew) { _ in
             AddIdeaSheet(ideaToEdit: nil)
-        }
+        } // 檢查enum裡面相關的內容
         .sheet(item: $destination.edit) { idea in
             AddIdeaSheet(ideaToEdit: idea)
         }

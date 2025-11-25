@@ -7,6 +7,8 @@
 
 import SwiftUI
 import SwiftData
+import Dependencies
+import SwiftDate
 
 struct IdeaRow: View {
     @Bindable var idea: Idea
@@ -26,14 +28,17 @@ struct IdeaRow: View {
                     .font(.headline)
                     .foregroundStyle(idea.isCompleted ? .secondary : .primary)
                     .strikethrough(idea.isCompleted)
-
+                
                 if let detail = idea.detail, !detail.isEmpty {
                     Text(detail)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
                 }
+                
+                Text(idea.createdAt, format: .dateTime.hour().minute().second())
             }
+        
 
             Spacer()
 
@@ -54,11 +59,22 @@ struct IdeaRow: View {
 }
 
 #Preview {
+    prepareDependencies{
+        $0.date.now = Date().fastMidnight + 9.hours - 30.minutes
+            
+            
+//            .addingTimeInterval(8*60*60)
+    }
+    @Dependency(\.date.now) var now
+    
     let config = ModelConfiguration(isStoredInMemoryOnly: true)
     let container = try! ModelContainer(for: Idea.self, configurations: config)
     
-    let idea1 = Idea(title: "Build IdeaBox App", detail: "Create a native iOS app")
-    let idea2 = Idea(title: "Learn SwiftUI", detail: "Master animations", isCompleted: true)
+//    let date = Date().fastMidnight.addingTimeInterval(8*60*60)
+    
+    let idea1 = Idea(title: "Build IdeaBox App", detail: "Create a native iOS app", createdAt: now)
+    
+    let idea2 = Idea(title: "Learn SwiftUI", detail: "Master animations", isCompleted: true, createdAt: now)
     
     container.mainContext.insert(idea1)
     container.mainContext.insert(idea2)
@@ -68,4 +84,12 @@ struct IdeaRow: View {
         IdeaRow(idea: idea2)
     }
     .modelContainer(container)
+}
+
+extension Date{
+    var fastMidnight: Date {
+//        return Date()
+//        Calendar.current.dateComponents([.year, .month, day], from: self).date!
+        Calendar.current.startOfDay(for: self)
+    }
 }
