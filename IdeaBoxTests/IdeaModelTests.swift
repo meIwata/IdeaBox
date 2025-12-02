@@ -13,23 +13,34 @@ import Testing
 @MainActor
 struct IdeaModelTests {
     @Test func testAddIdea() async throws {
-//        let model = IdeaModel()
-//        let initialCount = model.ideas.count
-//
-//        model.addIdea(title: "New Idea", description: "Description")
-//
-//        #expect(model.ideas.count == initialCount + 1)
-//        #expect(model.ideas.first?.title == "New Idea")
-//        #expect(model.ideas.first?.description == "Description")
+        let model = IdeaModel()
+        let initialCount = model.ideas.count
+
+        model.addIdea(title: "New Idea", description: "Description")
+
+        #expect(model.ideas.count == initialCount + 1)
+        #expect(model.ideas.first?.title == "New Idea")
+        #expect(model.ideas.first?.description == "Description")
     }
 
     @Test func testToggleCompletion() async throws {
-//        let model = IdeaModel()
-//        let idea = model.ideas[0]
-//        let initialStatus = idea.isCompleted
-//
-//        model.toggleCompletion(for: idea)
-//
-//        #expect(model.ideas[0].isCompleted != initialStatus)
+        let model = IdeaModel()
+        let idea = model.ideas[0]
+        let initialStatus = idea.isCompleted
+
+        model.toggleCompletion(for: idea)
+
+        #expect(model.ideas[0].isCompleted != initialStatus)
+    }
+    
+    @Test func testDeleteIdeas() async throws {
+        let model = IdeaModel()
+        let initialCount = model.ideas.count
+        
+        #expect(initialCount >= 2)
+        
+        model.deleteIdeas(at: IndexSet([0, 1]))
+        
+        #expect(model.ideas.count == initialCount - 2)
     }
 }

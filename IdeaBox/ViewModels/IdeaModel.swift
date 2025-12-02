@@ -17,6 +17,7 @@ class IdeaModel {
     func addIdea(title: String, description: String) {
         let newIdea = Idea(title: title, description: description)
         ideas.insert(newIdea, at: 0)
+//        ideas.append(newIdea)
     }
     
     func deleteIdeas(at offsets: IndexSet) {
