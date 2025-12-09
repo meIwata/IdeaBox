@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
+    @Environment(\.scenePhase) private var scenePhase // app是不是打開的
     @State private var model = IdeaModel()
     @State private var showingAddIdea = false
 
@@ -32,6 +33,12 @@ struct ContentView: View {
         .sheet(isPresented: $showingAddIdea) {
             AddIdeaSheet { newIdea in
                 model.addIdea(title: newIdea.title, description: newIdea.description)
+            }
+        }
+        .onChange(of: scenePhase){ //app如果是打開的話，通知就被取消
+            _, phase in
+            if phase == .active{
+                UNUserNotificationCenter.current().setBadgeCount(0)
             }
         }
     }
