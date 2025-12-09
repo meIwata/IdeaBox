@@ -20,6 +20,10 @@ struct ContentView: View {
             Tab("Completed", systemImage: "checkmark.circle.fill") {
                 CompletedIdeasView(model: model)
             }
+            
+            Tab("Notifications", systemImage: "bell"){
+                NotificationDemoView()
+            }
 
             Tab("Search", systemImage: "magnifyingglass", role: .search) {
                 SearchView(model: model)
